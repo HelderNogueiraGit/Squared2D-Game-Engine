@@ -1,0 +1,1059 @@
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Roboto';
+    height: 100vh;
+
+    background-color: #151515;
+}
+
+#editorElement {
+
+    display: none;
+    display: flex;
+    flex-direction: column;
+    align-items:flex-start;
+    justify-content: flex-start;
+}
+
+/* START OPTIONS BAR */
+#editorElement .options-bar {
+
+    height: 35px;
+    padding-top: 5px;
+    padding-left: 5px;
+    width: 100vw;
+    margin-bottom: 10px;
+}
+
+#editorElement .options-bar ul {
+
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#editorElement .options-bar ul li  {
+
+    padding: 4px;
+    margin-right: 12px;
+}
+
+#editorElement .options-bar ul li a {
+
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    text-decoration: none;
+    transition: .2s ease-in;
+}
+
+#editorElement .options-bar ul li a:hover {
+
+    color: rgb(231, 193, 20);
+}
+/* END OPTIONS BAR */
+
+
+/* START ACTIONS BAR */
+#editorElement .actions-bar {
+
+    display: flex;
+    gap: 5px;
+    height: 35px;
+    padding-left: 5px;
+    width: 100vw;
+    margin-bottom: 10px;
+}
+
+
+#editorElement .actions-bar button {
+
+    padding: 8px;
+    border: 1px solid rgb(231, 193, 20);
+    color: #d5d5d5;
+    border-radius: 2px;
+    margin-right: 4px;
+
+    background-color: #101010;
+}
+
+#editorElement .actions-bar button:hover {
+
+    cursor: pointer;
+    color: rgb(231, 193, 20);
+    border: none;
+    background-color: #303030;
+}
+/* END OPTIONS BAR */
+
+#editorElement .containers {
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 1px;
+    height: calc(100vh - 90px);
+    position: relative;
+}
+
+#editorElement .window-container {
+
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* Two columns by default */
+    grid-template-rows: 1fr; /* Two rows by default */
+    gap: 2px;
+    width: 100vw;
+    position: relative;
+}
+
+#editorElement .window-container-top {
+
+    min-height: 60vh;
+
+}
+
+#editorElement .window-container-bottom {
+
+    align-self: bottom;
+    transform-origin: bottom;
+
+    min-height: 15vh;
+    max-height: 30vh;
+}
+
+#editorElement .window {
+ 
+    position: relative;
+/*    display: flex;
+    flex-direction: column;
+  */  overflow: hidden;
+}
+
+#editorElement .window-resize-left,
+#editorElement .window-resize-right {
+
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    top: 0;
+    cursor: e-resize;
+    background-color: transparent;
+}
+
+#editorElement .window-resize-left
+{
+    left: 0;
+}
+
+#editorElement .window-resize-right {
+
+    right: 0;
+}
+
+#editorElement .container-resize {
+
+    width: 100vw;
+    height: 3px;
+    cursor: s-resize;
+    background-color: transparent;
+        align-self: bottom;
+    transform-origin: bottom;
+}
+
+#editorElement .window-header {
+
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: transparent;
+}
+
+#editorElement .window-header span {
+    
+    padding: 12px;
+    font-size: 0.9rem;
+    background-color: #202020;
+}
+
+#editorElement .window-body  {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #202020;
+
+    height: 100%;
+}
+
+.content {
+
+    margin: 0;
+    padding: 0;
+}
+
+#playElement {
+
+    display: none;
+}
+
+#editorElement .window-body .content {
+
+    width: 100%;
+    height: 100%;
+    margin-left: 2px;
+    border: 2px solid #404040;
+}
+
+#worldObjectsWindow {
+
+    width: 100%;
+    min-width: 10vw;
+    max-width: 15vw;
+}
+
+#propertiesWindow {
+
+    transform-origin: right center;
+    justify-self: right;
+    width: 100%;
+    min-width: 20vw;
+    max-width: 35vw;    
+}
+
+.objectProperties {
+
+    display: none;
+}
+
+.objectProperties .head {
+
+    display: none;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+
+        border-bottom: 2px solid #454545;
+    border-bottom-style: dashed;
+}
+.objectProperties .head .active {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.objectProperties .actions {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-self: flex-end;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin: 0;
+}
+
+.objectProperties .actions p {
+
+    cursor: pointer;
+}
+
+#propertiesWindow .objectProperties h4{
+
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    padding-top: 4px;
+    padding-left: 6px;
+}
+
+#propertiesWindow .objectProperties p, .objectProperties #enabled {
+
+    padding-top: 2px;
+    padding-left: 6px;
+    padding-bottom: 4px;
+    font-size: 0.85rem;
+}
+
+#propertiesWindow .component {
+
+    margin: 12px;
+    border-bottom: 2px solid #454545;
+    border-bottom-style: dashed;
+}
+
+#projectWindow {
+
+    width: 100%;
+    min-width: 25vw;
+    max-width: 30vw;
+}
+
+#statsWindow {
+
+    transform-origin: right center;
+    justify-self: right;
+    width: 100%;
+    min-width: 10vw;
+    max-width: 15vw;
+}
+
+#statsWindow .content {
+
+    padding-bottom: 25px;
+}
+
+#statsWindow p {
+
+    padding: 6px;
+    font-size: 0.8rem;
+}
+
+#workspaceWindow {
+
+    min-width: 30vw;
+}
+
+#worldObjectsWindow .window-content .window-body {
+
+    user-select: none;
+}
+
+#windowContextMenu {
+
+    position: absolute;
+    display: none;
+
+    border: 1px solid #303030;
+    list-style: none;
+    padding: 5px 0;
+    margin: 0;
+    width: 200px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 1000;
+    background: #101010;
+}
+
+#windowContextMenu li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#windowContextMenu li:hover {
+  background-color: rgba(0,0,0,0.1);
+}
+
+.context-menu-option {
+
+    font-size: 0.8rem;
+    padding: 12px;
+    padding-right: 45px;
+}
+
+#workspaceGrid {
+
+    display: grid;
+    gap: 1px;
+    background-color: #444;
+    width: fit-content;
+    transform-origin: center center;
+}
+
+#workspaceGrid .cell {
+
+    border-color:#303030;
+    background-color: #151515;
+    box-sizing: border-box;
+
+}
+
+#workspaceGrid .cell:hover {
+
+    background-color: rgba(0,0,0,0.5);
+}
+
+#consoleWindow .content p {
+
+    padding-left: 8px;
+    padding-bottom: 4px;
+    color: #d4d4d4;
+    font-size: 0.8rem;
+    width: 100%;
+    border-bottom: 1px solid #151515;
+}
+
+.console-log {
+
+    color: #d4d4d4fa;
+}
+
+.console-warning {
+
+    color: #f0bc14fa;
+}
+
+.console-error {
+
+    color: #f04e38fa;
+}
+
+.window .content {
+
+    height: 100px;
+    padding-bottom: 35px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#workspaceWindow .content {
+
+    height: 100px;
+    overflow: hidden;
+}
+
+.content::-webkit-scrollbar {
+  width: 6px; /* width of the scrollbar */
+}
+
+.content::-webkit-scrollbar-track {
+  background: #303030; /* color of the track */
+}
+
+.content::-webkit-scrollbar-thumb {
+  background-color: #151515;    /* color of the scroll thumb */
+  border-radius: 6px;        /* roundness of the thumb */
+   /* creates padding inside thumb */
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background-color: #303030;    /* darker on hover */
+}
+
+.content {
+  scrollbar-width: thin; /* options: auto | thin | none */
+  scrollbar-color: #303030 #151515; /* thumb color | track color */
+}
+
+#worldObjectsWindow .content p {
+
+    padding: 4px;
+    padding-left: 8px;
+    font-size: 0.8rem;
+    color: #f5f5f5;
+}
+
+.content p:hover {
+
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+#propertiesWindow .component .title {
+
+        display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#propertiesWindow .component .title h2 {
+
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+#propertiesWindow .component .row,
+#propertiesWindow .component .args {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+#propertiesWindow .component .title h6 {
+
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    font-weight: 400;
+}
+
+#propertiesWindow .component .args p {
+
+    font-size: 0.8rem;
+        margin-left: 5px;
+    text-transform: none;
+    border: none;
+}
+
+#propertiesWindow .component .args input {
+
+    height: 20px;
+    max-width: 60px;
+    padding: 4px;
+    border-radius: 2px;
+    font-size: 0.75rem;
+
+    margin-left: 5px;
+    border: 1px solid transparent;
+}
+
+#propertiesWindow .component {
+
+    display: none;
+}
+
+#gridObjects {
+
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+}
+
+#transformComponent {
+
+    display: none;
+}
+
+#transformArrow {
+
+    display: none;
+    width: 20px;
+    height: 20px;
+    position: relative;
+}
+
+#transformArrow img {
+
+    height: 100%;
+    width: 100%;
+    left: 20px;
+    position: absolute;
+
+    user-drag: none;      
+    -webkit-user-drag: none;
+    user-select: none;    
+    pointer-events: none; 
+}
+
+.component {
+
+    display: none;
+}
+
+select {
+
+    color: #f3f3f3;
+    border: 1px solid #303030;
+    background-color: #151515;
+
+    padding: 4px;
+}
+
+#framerate {
+
+    height: 35px;
+    color: white;
+    border: none;
+    padding-left: 15px;
+    background-color: #303030;
+}
+
+#addComponent {
+
+    display: block;
+    height: 80px;
+    border-color: #303030;
+    background-color: #151515;
+}
+
+#addComponent li {
+
+    color: white;
+    font-size: 0.8rem;
+
+    padding: 8px;
+    background-color: #303030;
+}
+
+#addComponent li:hover {
+
+    cursor: pointer;
+    background-color: #151515;
+}
+
+#codeWindow {
+
+    display: none;
+}
+
+
+#codeWindow textarea {
+
+    position: absolute;
+    top: 30px;
+    overflow: hidden;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #f4f4f4;
+    border: 1px solid #303030;
+    background-color: #151515;
+}
+
+#codeWindow textarea:focus {
+
+    border: none;
+}
+
+#organizer {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+#emptyText {
+
+    display: none;
+}
+
+
+#projectWindow .content {
+
+    display: flex;
+    flex-direction: row;
+
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+
+}
+
+#projectWindow .window-body .content {
+overflow-x: auto;
+overflow-y: auto;
+
+width: 100%;
+height: 100%;
+}
+
+.organizer-folder {
+
+    display: none;
+    max-width: 60px;
+    max-height: 60px;
+    margin: 4px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+        border-radius: 4px;
+}
+
+.organizer-folder:hover {
+
+    cursor: pointer;
+}
+
+.organizer-folder:hover > p {
+        color: #f0bc14fa;
+}
+
+.organizer-folder:hover > img {
+
+    color: #f0bc14fa;
+}
+
+.organizer-folder img {
+
+    height: 40px;
+}
+
+.organizer-folder img:hover {
+
+}
+
+.organizer-folder p {
+    max-width: 60px;
+    font-size: 0.8rem;
+    color: #d5d5d5;
+    text-align: center;
+}
+
+
+.organizer-folder p:hover {
+
+    color: #f0bc14fa;
+}
+
+#initElement {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100vw;
+    height: 100vh;
+}
+
+#projectsListContainer {
+
+    display: none;
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: center;
+}
+
+#projectsListContainer .projectList-item {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    max-height: 70px;
+    background-color: #202020;
+    border-radius: 6px;
+
+    padding: 15px;
+    color: #d5d5d5;
+    margin: 12px;
+    transition: .1s ease;
+}
+
+#projectsListContainer .projectList-item:hover {
+
+    cursor: pointer;
+    background-color: #101010;
+    transform: scale(100.1%);
+}
+
+#projectsListContainer .projectList-item .left {
+
+    width: 100%;
+}
+
+
+#projectsListContainer .projectList-item .left #name {
+
+    color:#d5d5d5;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%;
+}
+
+#projectsListContainer .projectList-item .left #desc {
+
+    font-size: 0.8rem;
+    padding-top: 5px;
+    color: #d5d5d5da;
+} 
+
+#projectsListContainer .projectList-item .right {
+
+    max-width: 60px;
+    margin-left: 15px;
+}
+
+#projectsListContainer .projectList-item .right {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: flex-end;
+}
+
+#projectsListContainer .projectList-item .right img {
+
+    max-width: 20px;
+    max-height: 20px;
+
+}
+
+#projectsListContainer .projectList-item .right .btn {
+
+        margin-left: 10px;
+    max-width: 20px;
+    max-height: 20px;
+}
+
+#createNewProject {
+
+    display: none;
+
+}
+
+#createNewProject form {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+#textureRendererComponent #fileInput {
+
+    padding: 2px;
+    width: 60px;
+    height: 20px;
+    font-size: 0.8rem;
+
+    border-radius: 4px;
+    border: 1px solid #303030;
+}
+
+#loadingPanel {
+
+    display: none;
+
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#loadingPanel .body {
+
+    padding: 35px;
+    border: 2px solid #404040;
+    background-color: #000;
+}
+
+#loadingPanel p {
+
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.initContainer {
+
+    width: 450px;
+    
+
+    color: white;
+    background-color: #151515;
+
+    border-radius: 6px;
+    border: 1px solid #dab40cc0;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.initContainer h5 {
+
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.initContainer p {
+
+    color: #d5d5d5;
+    font-size: 0.9rem;
+
+    margin-bottom: 45px;
+}
+
+.initContainer form {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.initContainer form input {
+
+    margin-bottom: 8px;
+    height: 35px;
+    width: 220px;
+
+    color: #d5d5d5;
+    border-radius: 4px;
+    border: 1px solid #202020;
+    background-color: #101010;
+    padding-left: 7px;
+}
+
+.primary-btn  {
+
+    width: 220px;
+    height: 40px;
+
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: bold;
+    color: #151515;
+    border-radius: 4px;
+    margin-top: 15px;
+    border: 1px solid #202020;
+    background-color: #dab40c;
+    transition: .2s ease-in;
+}
+
+.primary-btn:hover {
+
+    color: #d5d5d5;
+    border: 1px solid #dab40c;
+    background-color: #151515;
+}
+
+.initContainer a {
+
+    cursor: pointer;
+    margin: 8px;
+    font-size: 0.8rem;
+
+    transition: .1s ease;
+}
+
+.initContainer a:hover {
+    
+    color: #dab40c;
+
+}
+
+#projectsListContainer, #newProjectContainer {
+
+    width: 100vw;
+    height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#projectsListContainer .top, #newProjectContainer .top {
+
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+#projectsListContainer .primary-btn, #newProjectContainer .primary-btn {
+
+    width: auto;
+    height: auto;
+    padding: 15px;
+}
+
+#projectsListContainer .top .title, #newProjectContainer .top .title {
+
+    color: #d5d5d5;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+#newProjectContainer form {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    max-width: 300px;
+}
+
+#newProjectContainer form .row {
+
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+#newProjectContainer form p {
+
+    color: #d5d5d5;
+    font-size: 0.9rem;
+    width: 180px;
+}
+
+#newProjectContainer form input, #newProjectContainer form textarea {
+
+    margin-left: 7px;
+    height: 30px;
+    width: 250px;
+    background-color: #151515;
+    border: 1px solid #252525;
+    border-radius: 4px;
+    color: #d5d5d5;
+    padding-left: 6px;
+    margin-bottom: 6px;
+}
+
+#newProjectContainer form textarea {
+
+    height: 95px;
+    max-height: 150px;
+    width: 250px;
+    max-width: 250px;
+}
+
+#workspaceGrid {
+
+    background-color: black;
+    background-image: url("../img/grid.png");
+    background-repeat: repeat;
+    background-size: 10px;
+}
